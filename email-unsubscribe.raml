@@ -1,0 +1,46 @@
+#%RAML 1.0
+title: email-unsubscribe
+version: v1
+description: API for updating email unsubscribe preference for OneTrust.
+protocols: [ HTTPS ]
+mediaType: 
+- application/json
+
+uses:
+  adddattypes: datatypes/icmPostOptStatus.raml
+  cdt: traits/commonErrorDataTypes.raml
+
+traits:
+  client-id-required: !include traits/clientIdEnforced.raml
+  common-error-requiredresponses: !include traits/commonErrorHandling.raml
+
+/emailunsubscribe:
+  post:
+    is: [client-id-required]
+    body:
+      application/json:
+        type: adddattypes.icmPostOptStatus
+        example: !include examples/icmPostOptStatusUpdate.json
+    responses:
+      200:
+        body:
+          application/json:
+            example: !include examples/icmPostOptStatusSuccessResponse.json
+      400:
+        description: 400 BAD Request.
+        body: 
+          application/json:
+            type: cdt.errorType
+            example: !include examples/errors/400.json
+      500:
+        description: 500 Internal server error.
+        body:
+          application/json:
+            type: cdt.errorType
+            example: !include examples/errors/500.json
+      404:
+        description: 404 NOT Found.
+        body: 
+          application/json:
+            type: cdt.errorType
+            example: !include examples/errors/404.json
